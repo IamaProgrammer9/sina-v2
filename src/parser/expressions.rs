@@ -1,0 +1,59 @@
+/// Global enum for Sina Expressions
+/// # Supported expression types
+/// ## VariableDeclaration
+/// Used for Expressions that create a new Variable.
+/// ```
+/// let x: str = 'Hello';
+/// ```
+pub enum Expr {
+    VariableDeclaration(VariableDeclaration),
+}
+
+pub struct VariableDeclaration {
+    pub is_constant: bool,
+    pub name: String,
+    pub expected_type: ValueType,
+    pub value: Value,
+}
+
+pub enum Value {
+    Int(usize),
+    Str(String),
+    Float(f64),
+    Bool(bool),
+    ProgramObject(String),
+    Null
+}
+
+impl Value {
+    pub fn as_str(&self) -> String {
+        match self {
+            &Value::Str(ref s) => s.to_string(),
+            &Value::Int(i) => i.to_string(),
+            &Value::Float(f) => f.to_string(),
+            &Value::Bool(b) => b.to_string(),
+            &Value::ProgramObject(ref _str) => _str.to_string(),
+            &Value::Null => "null".to_string()
+        }
+    }
+}
+
+pub enum ValueType {
+    Int,
+    Float,
+    Str,
+    Bool,
+    Null,
+}
+
+impl ValueType {
+    pub fn as_str(&self) -> &str {
+        match self {
+            ValueType::Str => "str",
+            ValueType::Int => "int",
+            ValueType::Float => "float",
+            ValueType::Bool => "bool",
+            ValueType::Null => "null",
+        }
+    }
+}
