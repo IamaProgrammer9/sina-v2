@@ -6,6 +6,7 @@ mod file_handler;
 mod file_reader;
 mod parser;
 mod executer;
+mod lexer;
 
 fn main() {
     // Getting the path in which the user is running the sina command in the terminal with
