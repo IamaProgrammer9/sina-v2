@@ -3,7 +3,7 @@
 /// `Let`: a let keyword at the start of a variable declaration statement.
 /// `Const`: a const keyword at the start of a variable declaration statement.
 /// `Identifier`: the name of the variable in a variable declaration statement.
-/// `IdentifierType`: the developer specified type in a variable declaration statement.
+/// `Type`: represents a developer specified type (int, str, float, ...).
 /// `Colon`: a regular colon (:).
 /// `Equal`: an Equal sign (=).
 /// `Semicolon`: a semicolon (;).
@@ -12,14 +12,14 @@ pub enum Token {
     Let,
     Const,
     Identifier(String),
-    IdentifierType(IdentifierType),
+    Type(Type),
     Colon,
     Equal,
     Semicolon,
     Value(String),
 }
 
-pub enum IdentifierType {
+pub enum Type {
     Int,
     Str,
     Float,
