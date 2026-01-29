@@ -19,9 +19,11 @@ pub enum Token {
     Value(String),
 }
 
+#[derive(Debug, PartialEq)]
 pub enum Type {
     Int,
     Str,
     Float,
     Bool,
+    Unknown,
 }

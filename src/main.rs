@@ -5,8 +5,9 @@ mod cwd;
 mod file_handler;
 mod file_reader;
 mod parser;
-mod executer;
+mod evaluator;
 mod lexer;
+mod types;
 
 fn main() {
     // Getting the path in which the user is running the sina command in the terminal with
@@ -26,5 +27,23 @@ fn main() {
     // Getting the content of the file
     let file_content = file_reader::read_file(&file_path);
     // Parse the main file and turn it into an AST so it can be executed later
-    parser::parse_code_block(file_content);
+    // parser::parse_code_block(file_content);
+    start_interpreter(file_content);
+}
+
+/// Runs the interpreter on the provided file content.
+///
+/// # Arguments
+///
+/// * `file_content` - A vector of strings, each representing a line of the source file.
+///
+/// # Flow
+///
+/// The function executes the main stages of the interpreter in the following order:
+///
+/// 1. `Lexer` - Converts the file content into [lexer::tokens::Token] for the parser.
+/// 2. `Parser` - Parses the tokens into an Abstract Syntax Tree (AST).
+/// 3. `Evaluator` - Evaluates the AST expressions and produces application results.
+fn start_interpreter(file_content: Vec<String>) {
+    lexer::lex_file(file_content);
 }

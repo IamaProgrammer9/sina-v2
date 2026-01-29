@@ -1,4 +1,3 @@
-
 /// Gets the index of a specific char in a specific line disregarding strings.
 pub fn get_char_index(line: &str, char: &str) -> Option<usize> {
     let mut in_str: bool = false;
