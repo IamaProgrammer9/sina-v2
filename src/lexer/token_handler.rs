@@ -1,21 +1,48 @@
 use crate::lexer::tokens::{Token, Type};
-use crate::lexer::tokens::Type::Int;
-use crate::types::{is_string, BUILTIN_TYPES};
+use crate::types::{is_boolean, is_float, is_number, is_string};
 
 pub fn generate_token_from_word(word: &str) -> Token {
-    let cleaned_word = word.trim_start().trim_end().trim_end_matches(";");
-    if BUILTIN_TYPES.contains(&cleaned_word) {
-        let _type = match word {
-            "int" => Type::Int,
-            "bool" => Type::Bool,
-            "float" => Type::Float,
-            "str" => Type::Str,
-            _ => Type::Unknown,
-        };
-        return Token::Type(_type);
-    };
-    if is_string(cleaned_word) {
-        
+    let cleaned = word.trim().trim_end_matches(';');
+
+    if let Some(t) = builtin_type(cleaned) {
+        return Token::Type(t);
     }
-    todo!()
+
+    if is_string(cleaned) {
+        return Token::String(cleaned.to_string());
+    }
+
+    if is_boolean(cleaned) {
+        return Token::Bool(cleaned == "true");
+    }
+    
+    if is_number(cleaned) {
+        return Token::Int(cleaned.parse().unwrap());
+    }
+
+    if is_float(cleaned) {
+        return Token::Float(cleaned.parse().unwrap());
+    }
+
+
+    Token::Identifier(cleaned.to_string())
+}
+
+pub fn generate_token_from_char(c: char) -> Option<Token> {
+    match c {
+        ':' => Some(Token::Colon),
+        '=' => Some(Token::Equal),
+        ';' => Some(Token::Semicolon),
+        _ => None,
+    }
+}
+
+fn builtin_type(word: &str) -> Option<Type> {
+    Some(match word {
+        "int" => Type::Int,
+        "bool" => Type::Bool,
+        "float" => Type::Float,
+        "str" => Type::Str,
+        _ => return None,
+    })
 }
