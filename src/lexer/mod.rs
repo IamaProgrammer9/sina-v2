@@ -5,21 +5,18 @@ mod variables;
 pub mod utils;
 mod token_handler;
 
-pub fn lex_file(file_content: Vec<String>) -> Vec<Vec<Token>> {
-    let mut all_tokens: Vec<Vec<Token>> = Vec::new();
+pub fn lex_file(file_content: Vec<String>) -> Vec<Token> {
+    let mut all_tokens: Vec<Token> = Vec::new();
 
     for line in file_content.iter() {
         let line_tokens = lex_line(line);
-        if !line_tokens.is_empty() {
-            all_tokens.push(line_tokens);
-        }
+        all_tokens.extend(line_tokens);
     }
 
     println!("All Tokens: {:#?}", all_tokens);
 
     all_tokens
 }
-
 
 pub fn lex_line(line: &str) -> Vec<Token> {
     let trimmed_line = line.trim();
@@ -41,7 +38,7 @@ pub fn lex_line(line: &str) -> Vec<Token> {
 
     for (i, c) in trimmed_line.char_indices() {
         if SEPARATORS.contains(&c) {
-            // 1️⃣ Extract the word BEFORE the separator
+            // Extract the word BEFORE the separator
             if last_separator_index != i {
                 let word = trimmed_line[last_separator_index..i].to_string();
                 if !word.is_empty() {
@@ -50,7 +47,7 @@ pub fn lex_line(line: &str) -> Vec<Token> {
                 }
             }
 
-            // 2️⃣ Handle separator itself
+            // Handle separator itself
             if let Some(sep_token) = token_handler::generate_token_from_char(c) {
                 tokens.push(sep_token);
             } else {
@@ -58,7 +55,7 @@ pub fn lex_line(line: &str) -> Vec<Token> {
                 std::process::exit(1);
             }
 
-            // 3️⃣ Update last_separator_index AFTER processing both
+            // Update last_separator_index AFTER processing both
             last_separator_index = i + 1;
         }
     }

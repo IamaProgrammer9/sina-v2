@@ -1,5 +1,5 @@
 use crate::file_handler::{file_exists, get_extension};
-
+use crate::lexer::tokens::Token;
 mod tree_objects;
 mod cwd;
 mod file_handler;
@@ -45,5 +45,6 @@ fn main() {
 /// 2. `Parser` - Parses the tokens into an Abstract Syntax Tree (AST).
 /// 3. `Evaluator` - Evaluates the AST expressions and produces application results.
 fn start_interpreter(file_content: Vec<String>) {
-    lexer::lex_file(file_content);
+    let tokens: Vec<Token> = lexer::lex_file(file_content);
+    parser::parse_tokens(tokens);
 }

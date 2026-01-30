@@ -1,29 +1,16 @@
-use crate::parser::variables::create_variable_declaration;
-
 mod expressions;
 mod variables;
-mod lexer;
-
 use expressions::Expr;
+use crate::{lexer::tokens::Token, parser::variables::parse_variable_declaration};
 
-pub fn parse_code_block(content: Vec<String>) -> Vec<Expr> {
-    let mut content_ast: Vec<Expr> = Vec::new();
-
-    for (line_number, line) in content.iter().enumerate() {
-        // Trim the line to properly parse
-        let trimmed_line = line.trim_start().trim_end();
-
-        // Skip line if it's empty
-        if trimmed_line.is_empty() {
-            continue;
-        }
-
-        // Checking the type of the line
-        if line.starts_with("let") || line.starts_with("const") {
-            let variable_declaration = create_variable_declaration(line);
-            content_ast.push(Expr::VariableDeclaration(variable_declaration));
+pub fn parse_tokens(tokens: Vec<Token>) {
+    let current_expression_type: Option<Expr> = None;
+    for (index, token) in tokens.iter().enumerate() {
+        // Variable declaration
+        if *token == Token::Let || *token == Token::Const {
+            if current_expression_type.is_none() {
+                parse_variable_declaration(&tokens, index);
+            }
         }
     }
-    
-    content_ast
 }
