@@ -17,7 +17,7 @@ pub struct VariableDeclaration {
 }
 
 pub enum Value {
-    Int(usize),
+    Int(i64),
     Str(String),
     Float(f64),
     Bool(bool),
@@ -44,6 +44,7 @@ pub enum ValueType {
     Str,
     Bool,
     Null,
+    ProgramObject(String),
 }
 
 impl ValueType {
@@ -54,6 +55,7 @@ impl ValueType {
             ValueType::Float => "float",
             ValueType::Bool => "bool",
             ValueType::Null => "null",
+            ValueType::ProgramObject(s) => s.as_str(),
         }
     }
 }

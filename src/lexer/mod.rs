@@ -13,8 +13,6 @@ pub fn lex_file(file_content: Vec<String>) -> Vec<Token> {
         all_tokens.extend(line_tokens);
     }
 
-    println!("All Tokens: {:#?}", all_tokens);
-
     all_tokens
 }
 

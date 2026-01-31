@@ -24,7 +24,6 @@ pub fn generate_token_from_word(word: &str) -> Token {
         return Token::Float(cleaned.parse().unwrap());
     }
 
-
     Token::Identifier(cleaned.to_string())
 }
 

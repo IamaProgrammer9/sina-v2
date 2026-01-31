@@ -45,6 +45,8 @@ fn main() {
 /// 2. `Parser` - Parses the tokens into an Abstract Syntax Tree (AST).
 /// 3. `Evaluator` - Evaluates the AST expressions and produces application results.
 fn start_interpreter(file_content: Vec<String>) {
+    // Lex the file to turn it into tokens
     let tokens: Vec<Token> = lexer::lex_file(file_content);
+    // Parse those tokens and turn them into meaningful expressions
     parser::parse_tokens(tokens);
 }

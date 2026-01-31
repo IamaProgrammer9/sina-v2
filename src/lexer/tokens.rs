@@ -22,6 +22,7 @@ pub enum Token {
     Int(i64),
     Bool(bool),
     Float(f64),
+    Null,
 }
 
 #[derive(Debug, PartialEq, Clone)]
@@ -31,4 +32,6 @@ pub enum Type {
     Float,
     Bool,
     Unknown,
+    Null,
+    ProgramObject(String),
 }
