@@ -1,6 +1,7 @@
 use crate::lexer::tokens::Token;
 
 mod validators;
+mod utils;
 
 pub fn parse_variable_declaration(tokens: &[Token], start: usize) -> Token {
     //-- Validating --//

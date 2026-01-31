@@ -8,7 +8,7 @@
 /// `Equal`: an Equal sign (=).
 /// `Semicolon`: a semicolon (;).
 /// `Value`: String of an attempt to copy a value, whether it's a variable's name.
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Clone)]
 pub enum Token {
     Let,
     Const,
@@ -24,7 +24,7 @@ pub enum Token {
     Float(f64),
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Clone)]
 pub enum Type {
     Int,
     Str,
