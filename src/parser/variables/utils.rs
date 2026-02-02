@@ -54,11 +54,11 @@ pub fn token_to_value(token: &Token) -> Value {
 /// Mainly used by the parser to create declaration statements. 
 pub fn token_to_type(token: &Token) -> ValueType {
     match token {
-        Token::Int(_) => ValueType::Int,
-        Token::String(_) => ValueType::Str,
-        Token::Bool(_) => ValueType::Bool,
-        Token::Float(_) => ValueType::Float,
-        Token::Null => ValueType::Null,
+        Token::Type(Type::Int) => ValueType::Int,
+        Token::Type(Type::Str) => ValueType::Str,
+        Token::Type(Type::Bool) => ValueType::Bool,
+        Token::Type(Type::Float) => ValueType::Float,
+        Token::Type(Type::Null) => ValueType::Null,
         Token::Identifier(s) => ValueType::ProgramObject(s.clone()),
         _=> {
             eprintln!("Invalid attempt to turn token {:?} into a type", token);

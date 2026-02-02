@@ -1,5 +1,7 @@
 use crate::file_handler::{file_exists, get_extension};
 use crate::lexer::tokens::Token;
+use crate::parser::expressions::Expr;
+
 mod tree_objects;
 mod cwd;
 mod file_handler;
@@ -32,15 +34,10 @@ fn main() {
 }
 
 /// Runs the interpreter on the provided file content.
-///
 /// # Arguments
-///
 /// * `file_content` - A vector of strings, each representing a line of the source file.
-///
 /// # Flow
-///
 /// The function executes the main stages of the interpreter in the following order:
-///
 /// 1. `Lexer` - Converts the file content into [lexer::tokens::Token] for the parser.
 /// 2. `Parser` - Parses the tokens into an Abstract Syntax Tree (AST).
 /// 3. `Evaluator` - Evaluates the AST expressions and produces application results.
@@ -48,5 +45,7 @@ fn start_interpreter(file_content: Vec<String>) {
     // Lex the file to turn it into tokens
     let tokens: Vec<Token> = lexer::lex_file(file_content);
     // Parse those tokens and turn them into meaningful expressions
-    parser::parse_tokens(tokens);
+    let expressions: Vec<Expr> = parser::parse_tokens(tokens);
+    // Evaluate those tokens
+    evaluator::evaluate(&expressions);
 }

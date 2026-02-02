@@ -5,10 +5,12 @@
 /// ```
 /// let x: str = 'Hello';
 /// ```
+#[derive(Debug, PartialEq, Clone)]
 pub enum Expr {
     VariableDeclaration(VariableDeclaration),
 }
 
+#[derive(Debug, PartialEq, Clone)]
 pub struct VariableDeclaration {
     pub is_constant: bool,
     pub name: String,
@@ -16,6 +18,7 @@ pub struct VariableDeclaration {
     pub value: Value,
 }
 
+#[derive(Debug, PartialEq, Clone)]
 pub enum Value {
     Int(i64),
     Str(String),
@@ -38,6 +41,7 @@ impl Value {
     }
 }
 
+#[derive(Debug, PartialEq, Clone)]
 pub enum ValueType {
     Int,
     Float,
