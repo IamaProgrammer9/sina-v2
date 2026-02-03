@@ -5,7 +5,7 @@ use crate::parser::variables::utils::{get_type_from_value_token, token_to_type, 
 use crate::parser::variables::validators::VariableDeclarationParts;
 
 mod validators;
-mod utils;
+pub mod utils;
 
 /// Parses a variable declaration statement and turns it into a [VariableDeclaration] expression.
 /// # Arguments

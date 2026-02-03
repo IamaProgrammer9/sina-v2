@@ -1,5 +1,6 @@
 use crate::lexer::tokens::Token;
 use crate::runtime::structs::variables::RuntimeValue;
+use crate::tree_objects::Function;
 
 /// Global enum for Sina Expressions
 /// # Supported expression types
@@ -11,7 +12,7 @@ use crate::runtime::structs::variables::RuntimeValue;
 #[derive(Debug, PartialEq, Clone)]
 pub enum Expr {
     VariableDeclaration(VariableDeclaration),
-    FunctionCall
+    FunctionCall(FunctionCall),
 }
 
 #[derive(Debug, PartialEq, Clone)]
