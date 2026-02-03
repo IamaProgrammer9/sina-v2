@@ -1,3 +1,5 @@
+use crate::lexer::tokens::Token;
+
 /// Global enum for Sina Expressions
 /// # Supported expression types
 /// ## VariableDeclaration
@@ -24,7 +26,7 @@ pub enum Value {
     Str(String),
     Float(f64),
     Bool(bool),
-    ProgramObject(String),
+    ProgramObject(Vec<Token>),
     Null
 }
 
@@ -35,7 +37,7 @@ impl Value {
             &Value::Int(i) => i.to_string(),
             &Value::Float(f) => f.to_string(),
             &Value::Bool(b) => b.to_string(),
-            &Value::ProgramObject(ref _str) => _str.to_string(),
+            &Value::ProgramObject(ref _tokens) => format!("{:?}", _tokens),
             &Value::Null => "null".to_string()
         }
     }

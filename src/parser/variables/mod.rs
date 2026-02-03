@@ -37,8 +37,8 @@ pub fn parse_variable_declaration(tokens: &[Token], start: usize) -> (VariableDe
 /// Parses a declaration statement and extracts all declaration parts from it, raises an error if
 /// it's invalid.
 /// # Arguments
-/// `tokens`: All the tokens of the code block.
-/// `start`: The start of the declaration statement (Let or Const token).
+/// - `tokens`: All the tokens of the code block.
+/// - `start`: The start of the declaration statement (Let or Const token).
 /// # Returns
 /// A tuple containing:
 /// 1. a [parser::variables::validators::VariableDeclarationParts] Struct.

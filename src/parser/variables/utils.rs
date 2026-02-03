@@ -34,7 +34,7 @@ pub fn token_to_value(token: &Token) -> Value {
         Token::String(s) => Value::Str(s.to_string()),
         Token::Bool(s) => Value::Bool(*s),
         Token::Float(f) => Value::Float(*f),
-        Token::Identifier(s) => Value::ProgramObject(s.clone()),
+        Token::Identifier(s) => Value::ProgramObject(vec![token.clone()]),
         Token::Null => Value::Null,
         _=> {
             eprintln!("Invalid attempt to turn token {:?} into a value", token);

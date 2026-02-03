@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::sync::Mutex;
 use once_cell::sync::Lazy;
-use crate::runtime::structs::variables::Variable;
+use crate::runtime::structs::variables::{RuntimeValue, Variable};
 
 #[derive(Debug, PartialEq, Clone)]
 pub struct File {
@@ -39,4 +39,20 @@ pub fn assign_variable(file_name: String, name: String, variable: Variable) {
     }
     // Add the variable to the file
     file.variables.insert(name, variable);
+    println!("ENV {:?}", env);
+}
+
+pub fn get_variable_value(file_name: String, name: String) -> RuntimeValue {
+    let mut env = GLOBAL_ENV.lock().unwrap();
+    // Check if the file exists
+    if !env.contains_key(&file_name) {
+        eprintln!("Attempted to access a variable from a non-existing file {}", file_name);
+        std::process::exit(1);
+    }
+    let file = env.get_mut(&file_name).unwrap();
+    if !file.variables.contains_key(&name) {
+        eprintln!("Variable with name {} not found", name);
+        std::process::exit(1);
+    }
+    file.variables.get_mut(&name).unwrap().value.clone()
 }
