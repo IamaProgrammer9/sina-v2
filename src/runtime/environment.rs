@@ -1,0 +1,38 @@
+use std::collections::HashMap;
+use std::sync::Mutex;
+use once_cell::sync::Lazy;
+use crate::runtime::structs::variables::Variable;
+
+#[derive(Debug, PartialEq, Clone)]
+pub struct File {
+    pub variables: HashMap<String, Variable>,
+}
+
+/// The global object containing all the memory related objects
+/// # Structure
+/// a HashMap of <Strings, [File]>, where each file has its own variables.
+pub static GLOBAL_ENV: Lazy<Mutex<HashMap<String, File>>> = Lazy::new(|| {
+    Mutex::new(HashMap::new())
+});
+
+/// Adds a new variable to a specific file in the [GLOBAL_ENV] HashMap.
+/// # Arguments
+/// - `file_name`: String of the file's name to add variable to.
+/// - `name`: &str of the variable's name.
+/// - `variable`: a [Variable] enum.
+/// # Panics
+/// - If the variable already exists in the intended file.
+/// # Usage
+/// Used by the evaluator to add variables to the [GLOBAL_ENV] at runtime.
+pub fn assign_variable(file_name: String, name: String, variable: Variable) {
+    let mut env = GLOBAL_ENV.lock().unwrap();
+    // Add the file to the global environment if it doesn't exist
+    if !env.contains_key(&file_name) {
+        env.insert(file_name.clone(), File { variables: HashMap::new() });
+    }
+    // Acquiring the file
+    let file = env.get_mut(&file_name).unwrap();
+    // Add the variable to the file
+    file.variables.insert(name, variable);
+    println!("ENV: {:?}", env);
+}

@@ -10,6 +10,7 @@ mod parser;
 mod evaluator;
 mod lexer;
 mod types;
+mod runtime;
 
 fn main() {
     // Getting the path in which the user is running the sina command in the terminal with
@@ -30,7 +31,7 @@ fn main() {
     let file_content = file_reader::read_file(&file_path);
     // Parse the main file and turn it into an AST so it can be executed later
     // parser::parse_code_block(file_content);
-    start_interpreter(file_content);
+    start_interpreter(file_path, file_content);
 }
 
 /// Runs the interpreter on the provided file content.
@@ -41,11 +42,11 @@ fn main() {
 /// 1. `Lexer` - Converts the file content into [lexer::tokens::Token] for the parser.
 /// 2. `Parser` - Parses the tokens into an Abstract Syntax Tree (AST).
 /// 3. `Evaluator` - Evaluates the AST expressions and produces application results.
-fn start_interpreter(file_content: Vec<String>) {
+fn start_interpreter(file_name: String, file_content: Vec<String>) {
     // Lex the file to turn it into tokens
     let tokens: Vec<Token> = lexer::lex_file(file_content);
     // Parse those tokens and turn them into meaningful expressions
     let expressions: Vec<Expr> = parser::parse_tokens(tokens);
     // Evaluate those tokens
-    evaluator::evaluate(&expressions);
+    evaluator::evaluate(file_name, &expressions);
 }
