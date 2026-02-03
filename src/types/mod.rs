@@ -1,5 +1,5 @@
 pub const BUILTIN_TYPES: &[&str] = &["int", "float", "str", "bool"];
-pub const SEPARATORS: &[char] = &[':', '=', ','];
+pub const SEPARATORS: &[char] = &[':', '=', ',', '(', ')'];
 
 pub fn is_number(word: &str) -> bool {
     word.parse::<i64>().is_ok()

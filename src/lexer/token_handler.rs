@@ -32,6 +32,9 @@ pub fn generate_token_from_char(c: char) -> Option<Token> {
         ':' => Some(Token::Colon),
         '=' => Some(Token::Equal),
         ';' => Some(Token::Semicolon),
+        ',' => Some(Token::Comma),
+        '(' => Some(Token::LeftParenthesis),
+        ')' => Some(Token::RightParenthesis),
         _ => None,
     }
 }

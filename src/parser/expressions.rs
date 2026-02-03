@@ -1,4 +1,5 @@
 use crate::lexer::tokens::Token;
+use crate::runtime::structs::variables::RuntimeValue;
 
 /// Global enum for Sina Expressions
 /// # Supported expression types
@@ -10,6 +11,7 @@ use crate::lexer::tokens::Token;
 #[derive(Debug, PartialEq, Clone)]
 pub enum Expr {
     VariableDeclaration(VariableDeclaration),
+    FunctionCall
 }
 
 #[derive(Debug, PartialEq, Clone)]
@@ -21,12 +23,24 @@ pub struct VariableDeclaration {
 }
 
 #[derive(Debug, PartialEq, Clone)]
+pub struct FunctionCall {
+    pub name: String,
+    pub arguments: Vec<Value>,
+}
+
+/// Main enum for values in the Parser.
+/// # Difference between [RuntimeValue].
+/// This enum contains parser-only values necessary for the parser, including `ProgramObject`
+/// and `FunctionCall`, contradictory to the [RuntimeValue] which contains only valid runtime values,
+/// limited to `Bool`, `Str`, ...etc.
+#[derive(Debug, PartialEq, Clone)]
 pub enum Value {
     Int(i64),
     Str(String),
     Float(f64),
     Bool(bool),
     ProgramObject(Vec<Token>),
+    // FunctionCall(FunctionCall),
     Null
 }
 
@@ -38,7 +52,8 @@ impl Value {
             &Value::Float(f) => f.to_string(),
             &Value::Bool(b) => b.to_string(),
             &Value::ProgramObject(ref _tokens) => format!("{:?}", _tokens),
-            &Value::Null => "null".to_string()
+            // &Value::FunctionCall(ref func_call) => format!("{:?}", func_call.arguments),
+            &Value::Null => "null".to_string(),
         }
     }
 }

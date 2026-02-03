@@ -39,13 +39,14 @@ pub fn lex_line(line: &str) -> Vec<Token> {
             // Extract the word BEFORE the separator
             if last_separator_index != i {
                 let word = trimmed_line[last_separator_index..i].to_string();
+                // Generate a token based on that word
                 if !word.is_empty() {
                     let word_token = token_handler::generate_token_from_word(&word);
                     tokens.push(word_token);
                 }
             }
 
-            // Handle separator itself
+            // Extract the token from the separator
             if let Some(sep_token) = token_handler::generate_token_from_char(c) {
                 tokens.push(sep_token);
             } else {
@@ -53,7 +54,7 @@ pub fn lex_line(line: &str) -> Vec<Token> {
                 std::process::exit(1);
             }
 
-            // Update last_separator_index AFTER processing both
+            // Update last_separator_index so it can be used to acquire the word preceding the next separator
             last_separator_index = i + 1;
         }
     }
@@ -61,7 +62,7 @@ pub fn lex_line(line: &str) -> Vec<Token> {
     // Handle any remaining word after the last separator
     if last_separator_index < trimmed_line.len() {
         let word = trimmed_line[last_separator_index..].to_string();
-        if !word.is_empty() {
+        if !word.is_empty() && &word != ";" {
             let word_token = token_handler::generate_token_from_word(&word);
             tokens.push(word_token);
         }
