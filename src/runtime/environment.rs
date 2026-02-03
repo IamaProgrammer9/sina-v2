@@ -32,7 +32,11 @@ pub fn assign_variable(file_name: String, name: String, variable: Variable) {
     }
     // Acquiring the file
     let file = env.get_mut(&file_name).unwrap();
+    // Raise an error if a variable with the same name already exists in the file
+    if file.variables.contains_key(&name) {
+        eprintln!("Variable with name {} already exists at {}", name, file_name);
+        std::process::exit(1);
+    }
     // Add the variable to the file
     file.variables.insert(name, variable);
-    println!("ENV: {:?}", env);
 }
