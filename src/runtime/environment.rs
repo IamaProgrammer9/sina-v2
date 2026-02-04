@@ -39,9 +39,14 @@ pub fn assign_variable(file_name: String, name: String, variable: Variable) {
     }
     // Add the variable to the file
     file.variables.insert(name, variable);
-    println!("ENV {:?}", env);
 }
 
+/// Gets the [RuntimeValue] of a variable.
+/// # Arguments
+/// - `file_name`: The name of the currently parsed file.
+/// - `name`: The name of the variable to get the value of.
+/// # Returns
+/// [RuntimeValue].
 pub fn get_variable_value(file_name: String, name: String) -> RuntimeValue {
     let mut env = GLOBAL_ENV.lock().unwrap();
     // Check if the file exists

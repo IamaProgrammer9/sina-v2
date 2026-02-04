@@ -57,11 +57,11 @@ pub fn get_call_arguments(tokens: &[Token], start: usize, end: usize) -> Vec<Val
             let token = &call_tokens[last_seperator_index..i][0];
             let value: Value = token_to_value(token);
             arguments.push(value);
-            last_seperator_index = i;
+            last_seperator_index = i+1;
         }
     }
     // Handle the last word
-    let last_token = &call_tokens[last_seperator_index+1..][0];
+    let last_token = &call_tokens[last_seperator_index..][0];
     let value: Value = token_to_value(last_token);
     arguments.push(value);
 

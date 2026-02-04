@@ -11,6 +11,7 @@ mod evaluator;
 mod lexer;
 mod types;
 mod runtime;
+mod standard_library;
 
 fn main() {
     // Getting the path in which the user is running the sina command in the terminal with

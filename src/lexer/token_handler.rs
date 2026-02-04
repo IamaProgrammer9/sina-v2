@@ -9,7 +9,9 @@ pub fn generate_token_from_word(word: &str) -> Token {
     }
 
     if is_string(cleaned) {
-        return Token::String(cleaned.to_string());
+        // Trimming the quotations from the string
+        let first_char = cleaned.chars().next().unwrap();
+        return Token::String(cleaned.trim_end_matches(first_char).trim_start_matches(first_char).to_string());
     }
 
     if is_boolean(cleaned) {

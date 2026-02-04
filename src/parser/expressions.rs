@@ -1,6 +1,4 @@
 use crate::lexer::tokens::Token;
-use crate::runtime::structs::variables::RuntimeValue;
-use crate::tree_objects::Function;
 
 /// Global enum for Sina Expressions
 /// # Supported expression types
